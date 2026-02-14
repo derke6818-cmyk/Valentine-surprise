@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine's Day ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+    color: white;
+}
+
+#startScreen {
+    margin-top: 150px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: white;
+    color: #ff4b5c;
+    font-weight: bold;
+}
+
+#surprise {
+    display: none;
+    margin-top: 80px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 30px;
+}
+
+p {
+    font-size: 18px;
+    width: 85%;
+    margin: auto;
+    line-height: 1.6;
+}
+
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+    <h1>💌 A Special Surprise For You Ritu 💌</h1>
+    <button onclick="showSurprise()">Tap To Open ❤️</button>
+</div>
+
+<div id="surprise">
+    <h1>Happy Valentine's Day My Love ❤️</h1>
+    <p>
+        Ritu, today is not just Valentine's Day…  
+        it’s a reminder of how lucky I am to have you.  
+        You are my happiness, my peace, my favorite person.  
+        Your smile makes my bad days better.  
+        Your voice feels like home.  
+        Every moment with you is special.  
+        I promise to always support you, respect you,  
+        and love you more with each passing day.  
+        You are my heart. You are my forever. ❤️
+    </p>
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("surprise").style.display = "block";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
